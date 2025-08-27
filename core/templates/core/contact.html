@@ -1,0 +1,24 @@
+{% extends 'core/base.html' %}
+{% block title %} Contact {% endblock %}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+    section h1{
+        text-shadow: 0 0 5px #00ff00, 0 0 10px #00ff00, 0 0 15px #00ff00;
+    }
+</style>
+{% block content %}
+    <section>
+    <h1 class="mb-5 font-semibold text-teal-500 text-xl tracking-wide">The Contact Page</h1>
+    <div class="text-lg text-gray-400 leading-relaxed">
+        
+        <ul>
+            <li><strong>Name:</strong> Bawiskar Swapnil Mahesh</li>
+            <li><strong>Phone Number:</strong> <a href="tel:+917741058196">7741058196</a></li>
+            <li><strong>Email:</strong> <a href="mailto:swapnilbawiskar31@gmail.com">swapnilbawiskar31@gmail.com</a></li>
+            <li><strong>Address:</strong> Ground Floor, Shree Residency, Charwad Wasti Road, near Stanza Living, 
+            behind Datta Mandir, Vadgaon Budruk, Pune, Maharashtra 411046, India</li>
+        </ul>
+    </div>
+</section>    
+{% endblock %}

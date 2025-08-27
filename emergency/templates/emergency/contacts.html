@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Emergency Helplines</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="styles.css" rel="stylesheet">
+</head>
+<body class="bg-gradient-to-br from-gray-900 via-black to-gray-800 text-gray-100">
+    <div class="max-w-7xl mx-auto px-4 py-8">
+        <h1 class="text-4xl font-extrabold mb-8 text-center animate-pulse text-red-400">
+            Emergency Helpline Numbers
+        </h1>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {% for contact in contacts %}
+            <div
+                class="bg-cover bg-center rounded-lg shadow-md overflow-hidden h-64 transform hover:scale-105 transition-transform duration-500"
+                style="background-image: url('{{ contact.image.url }}');"
+            >
+                <div class="bg-black bg-opacity-70 p-6 h-full flex flex-col justify-between">
+                    <h2 class="text-red-400 text-2xl font-bold mb-2">
+                        {{ contact.title }}
+                    </h2>
+                    <p class="text-gray-200 text-lg">
+                        📞 <strong>{{ contact.phone_number }}</strong><br>
+                        🌍 <a href="{{ contact.website }}" class="text-blue-400 hover:underline">
+                            Visit Website
+                        </a>
+                    </p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</body>
+</html>

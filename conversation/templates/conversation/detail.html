@@ -1,0 +1,26 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Conversation{% endblock %}
+
+{% block content %}
+<h1 class="mb-6 text-3xl text-cyan-400 font-bold">Conversation</h1>
+<div class="space-y-6">
+    {% for message in conversation.messages.all %}
+        <div class="p-6 flex {% if message.created_by == request.user %}bg-blue-800 text-white {% else %} bg-gray-900 text-gray-300 {% endif %} rounded-xl shadow-lg hover:shadow-2xl transition-all duration-300 ease-in-out">
+            <div>
+                <p class="mb-4 text-lg font-semibold {% if message.created_by == request.user %}text-cyan-400{% else %}text-gray-500{% endif %}">
+                    <strong>{{ message.created_by.username}}</strong> @ {{ message.created_at }}
+                </p>
+                <p class="text-sm">{% if message.created_by == request.user %}<span class="text-cyan-400">You: </span>{% endif %}{{ message.content }}</p>
+            </div>
+        </div>
+    {% endfor %}
+</div>
+<form method="post" action="." class="mt-8 bg-gray-800 p-6 rounded-xl shadow-xl">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button class="py-4 px-8 text-lg bg-teal-500 hover:bg-teal-600 transition-all duration-300 ease-in-out rounded-xl text-white">
+        Submit
+    </button>
+</form>
+{% endblock %}

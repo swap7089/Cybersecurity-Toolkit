@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Cybersecurity Tips</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="styles.css" rel="stylesheet">
+
+</head>
+<body class="bg-gradient-to-br from-gray-900 via-black to-gray-800 text-gray-100">
+    <div class="max-w-7xl mx-auto px-4 py-8">
+        <h1 class="text-4xl font-extrabold mb-8 text-center animate-pulse text-cyan-400">
+            Cybersecurity Tips & Tricks
+        </h1>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {% for tip in tips %}
+            <div
+                class="bg-cover bg-center rounded-lg shadow-md overflow-hidden h-64 transform hover:scale-105 transition-transform duration-500"
+                style="background-image: url('{{ tip.image.url }}');"
+            >
+                <div class="bg-black bg-opacity-70 p-6 h-full flex flex-col justify-between">
+                    <h2 class="text-cyan-400 text-2xl font-bold mb-2 hover:animate-cyberGlow">
+                        {{ tip.title }}
+                    </h2>
+                    <p class="text-gray-200 text-lg">
+                        {{ tip.description }}
+                    </p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</body>
+</html>

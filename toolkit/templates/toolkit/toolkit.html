@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cybersecurity Toolkit</title>
+    <style>
+        body {
+            background-color: #0d1117;
+            color: #c9d1d9;
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        h1 {
+            color: #58a6ff;
+            text-shadow: 0 0 10px #58a6ff, 0 0 20px #58a6ff;
+            margin: 20px 0;
+        }
+
+        h2 {
+            color: #8b949e;
+            text-shadow: 0 0 5px #8b949e;
+        }
+
+        div {
+            background-color: #161b22;
+            border: 1px solid #30363d;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+            margin: 20px;
+            padding: 20px;
+            width: 90%;
+            max-width: 600px;
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+        }
+
+        input, select, button {
+            font-size: 1rem;
+            margin: 10px 0;
+            padding: 10px;
+            width: calc(100% - 24px);
+            border-radius: 4px;
+            border: 1px solid #30363d;
+            background-color: #0d1117;
+            color: #c9d1d9;
+        }
+
+        button {
+            background-color: #21262d;
+            cursor: pointer;
+            text-shadow: 0 0 5px #58a6ff;
+            transition: all 0.3s;
+        }
+
+        button:hover {
+            background-color: #58a6ff;
+            color: #0d1117;
+        }
+
+        .output-box {
+            margin-top: 20px;
+            background-color: #21262d;
+            border: 1px solid #30363d;
+            color: #c9d1d9;
+            padding: 15px;
+            width: 90%;
+            max-width: 600px;
+            border-radius: 8px;
+            text-shadow: 0 0 5px #8b949e;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+        }
+
+        #global-output {
+            min-height: 50px;
+            word-wrap: break-word;
+        }
+    </style>
+</head>
+<body>
+    <h1>Cybersecurity Toolkit</h1>
+
+    <!-- Tool 1: Password Strength Checker -->
+    <div>
+        <h2>Password Strength Checker</h2>
+        <input type="text" id="password" placeholder="Enter password">
+        <button onclick="checkPasswordStrength()">Check Strength</button>
+        <div class="output-box">
+            <h2>Output</h2>
+            <p id="global-output1">Your Password Strength is:</p>
+        </div>
+    </div>
+
+    <!-- Tool 2: Hash Generator -->
+    <div>
+        <h2>Hash Generator</h2>
+        <input type="text" id="hash-input" placeholder="Enter text">
+        <select id="hash-algorithm">
+            <option value="md5">MD5</option>
+            <option value="sha256">SHA-256</option>
+            <option value="sha512">SHA-512</option>
+        </select>
+        <button onclick="generateHash()">Generate Hash</button>
+        <div class="output-box">
+            <h2>Output</h2>
+            <p id="global-output2">Generated Hash:</p>
+        </div>
+    </div>
+
+    <!-- Tool 3: Base64 Encoder/Decoder -->
+    <div>
+        <h2>Base64 Encoder/Decoder</h2>
+        <input type="text" id="base64-input" placeholder="Enter text">
+        <select id="base64-option">
+            <option value="encode">Encode</option>
+            <option value="decode">Decode</option>
+        </select>
+        <button onclick="handleBase64()">Execute</button>
+        <div class="output-box">
+            <h2>Output</h2>
+            <p id="global-output3">Encode/Decode:</p>
+        </div>
+    </div>
+
+    <!-- Tool 4: IP Address Validator -->
+    <div>
+        <h2>IP Address Validator</h2>
+        <input type="text" id="ip-input" placeholder="Enter IP address">
+        <button onclick="validateIP()">Validate</button>
+        <div class="output-box">
+            <h2>Output</h2>
+            <p id="global-output4">Result:</p>
+        </div>
+    </div>
+
+    <!-- Tool 5: URL Shortener -->
+    <div>
+        <h2>URL Shortener (Simplified)</h2>
+        <input type="text" id="url-input" placeholder="Enter long URL">
+        <button onclick="shortenURL()">Shorten</button>
+        <div class="output-box">
+            <h2>Output</h2>
+            <p id="global-output5">Shortened URL:</p>
+        </div>
+    </div>
+
+    <!-- Tool 6: Simple Data Encryption -->
+    <div>
+        <h2>Simple Data Encryption/Decryption</h2>
+        <input type="text" id="data-input" placeholder="Enter text">
+        <select id="crypto-option">
+            <option value="encrypt">Encrypt</option>
+            <option value="decrypt">Decrypt</option>
+        </select>
+        <button onclick="handleCrypto()">Execute</button>
+        <div class="output-box">
+            <h2>Output</h2>
+            <p id="global-output6">Result:</p>
+        </div>
+    </div>
+
+    <div>
+        <h2>Email Validator</h2>
+        <input type="text" id="email-input" placeholder="Enter an email:">
+        <button onclick="validateEmail()">Select</button>
+        <div class="output-box">
+            <h2>Output</h2>
+            <p id="global-output7">Result:</p>
+        </div>
+    </div>
+
+    <div>
+        <h2>Hash Generator</h2>
+        <input type="text" id="secure-hash-input" placeholder="Enter text">
+        <button onclick="generateSecureHash()">Generate Hash</button>
+        <div class="output-box">
+            <h2>Output</h2>
+            <p id="global-output8">Result:</p>
+        </div>
+    </div>
+
+    <div>
+        <h2>Hash Generator</h2>
+        <input type="text" id="secure-hash-input" placeholder="Enter text">
+        <button onclick="generateSecureHash()">Generate Hash</button>
+        <div class="output-box">
+            <h2>Output</h2>
+            <p id="global-output8">Result:</p>
+        </div>
+    </div>
+
+    <div>
+        <h2>HEX to ASCII & HEX to ASCII Converter</h2>
+        <input type="text" id="hex-ascii-input" placeholder="Enter text">
+        <select id="hex-ascii-option">
+            <option value="hex-to-ascii">Hex to ASCII</option>
+            <option value="ascii-to-hex">ASCII to Hex</option>
+        </select>
+        <button onclick="convertHexAscii()">Convert</button>
+        <div class="output-box">
+            <h2>Output</h2>
+            <p id="global-output11">Result:</p>
+        </div>
+    </div>
+
+    <div>
+    <h2>Password Generator</h2>
+    <button onclick="generatePassword()">Generate Password</button>
+    <div class="output-box">
+        <h2>Output</h2>
+        <p id="global-output12">Generated Password: </p>
+    </div>
+    </div>
+    <div>
+    
+    <h2>Steganography</h2>
+    <input type="text" id="steg-input" placeholder="Enter text">
+    <select id="steg-option">
+        <option value="hide">Hide</option>
+        <option value="reveal">Reveal</option>
+    </select>
+    <button onclick="steganography()">Process</button>
+    <div class="output-box">
+        <h2>Output</h2>
+        <p id="global-output13">Result:</p>
+    </div>
+    </div>
+
+    <div>
+    <h2>ROT13 Cipher</h2>
+    <input type="text" id="rot13-input" placeholder="Enter text">
+    <button onclick="rot13Cipher()">Encrypt/Decrypt</button>
+    <div class="output-box">
+        <h2>Output</h2>
+        <p id="global-output16">ROT13 Result:</p>
+    </div>
+</div>
+    <script>
+        const globalOutput1 = document.getElementById("global-output1");
+        const globalOutput2 = document.getElementById("global-output2");
+        const globalOutput3 = document.getElementById("global-output3");
+        const globalOutput4 = document.getElementById("global-output4");
+        const globalOutput5 = document.getElementById("global-output5");
+        const globalOutput6 = document.getElementById("global-output6");
+        const globalOutput7 = document.getElementById("global-output7");
+        const globalOutput8 = document.getElementById("global-output8");
+        const globalOutput9 = document.getElementById("global-output9");
+        const globalOutput10 = document.getElementById("global-output10");
+        const globalOutput11 = document.getElementById("global-output11");
+        const globalOutput12 = document.getElementById("global-output12");
+        const globalOutput13 = document.getElementById("global-output13");
+        const globalOutput14 = document.getElementById("global-output14");
+        const globalOutput15 = document.getElementById("global-output15");
+        const globalOutput16 = document.getElementById("global-output16");
+        
+
+        function displayResult1(result1) {
+            globalOutput1.innerText = result1;
+        }
+        function displayResult2(result2) {
+            globalOutput2.innerText = result2;
+        }
+        function displayResult3(result3) {
+            globalOutput3.innerText = result3;
+        }
+        function displayResult4(result4) {
+            globalOutput4.innerText = result4;
+        }
+        function displayResult5(result5) {
+            globalOutput5.innerText = result5;
+        }
+        function displayResult6(result6) {
+            globalOutput6.innerText = result6;
+        }
+        function displayResult7(result7) {
+            globalOutput7.innerText = result7;
+        }
+        function displayResult8(result8) {
+            globalOutput8.innerText = result8;
+        }
+        function displayResult9(result9) {
+            globalOutput9.innerText = result9;
+        }
+        function displayResult10(result10) {
+            globalOutput10.innerText = result10;
+        }
+        function displayResult11(result11) {
+            globalOutput11.innerText = result11;
+        }
+        function displayResult12(result12) {
+            globalOutput12.innerText = result12;
+        }
+        function displayResult13(result13) {
+            globalOutput13.innerText = result13;
+        }
+        function displayResult14(result14) {
+            globalOutput14.innerText = result14;
+        }
+        function displayResult15(result15) {
+            globalOutput15.innerText = result115;
+        }
+        function displayResult16(result16) {
+            globalOutput16.innerText = result16;
+        }
+        // Tool 1: Password Strength Checker
+        function checkPasswordStrength() {
+            const password = document.getElementById("password").value;
+            let strength = "Weak";
+            if (password.length > 8 && /[A-Z]/.test(password) && /[0-9]/.test(password)) {
+                strength = "Strong";
+            } else if (password.length > 5) {
+                strength = "Medium";
+            }
+            displayResult1(`Password Strength: ${strength}`);
+        }
+
+        // Tool 2: Hash Generator (Simplified)
+        function generateHash() {
+            const text = document.getElementById("hash-input").value;
+            const algorithm = document.getElementById("hash-algorithm").value;
+            displayResult2(`${algorithm}(${text}) = [Simulated Hash Value]`);
+        }
+
+        // Tool 3: Base64 Encoder/Decoder
+        function handleBase64() {
+            const text = document.getElementById("base64-input").value;
+            const option = document.getElementById("base64-option").value;
+            if (option === "encode") {
+                displayResult3(`Encoded: ${btoa(text)}`);
+            } else {
+                try {
+                    displayResult3(`Decoded: ${atob(text)}`);
+                } catch (e) {
+                    displayResult3("Error: Invalid Base64 input.");
+                }
+            }
+        }
+
+        // Tool 4: IP Address Validator
+        function validateIP() {
+            const ip = document.getElementById("ip-input").value;
+            const regex = /^(25[0-5]|2[0-4][0-9]|[0-1]?[0-9][0-9]?)\.(\1\.){2}\1$/;
+            const isValid = regex.test(ip);
+            displayResult4(isValid ? "Valid IP Address" : "Invalid IP Address");
+        }
+
+        // Tool 5: URL Shortener (Simplified)
+        function shortenURL() {
+            const url = document.getElementById("url-input").value;
+            displayResult5(`Shortened URL: https://short.url/${btoa(url).slice(0, 6)}`);
+        }
+
+        // Tool 6: Simple Data Encryption/Decryption
+        function handleCrypto() {
+            const text = document.getElementById("data-input").value;
+            const option = document.getElementById("crypto-option").value;
+            const key = 5; // Simple Caesar Cipher shift
+            let result = "";
+
+            for (let char of text) {
+                const code = char.charCodeAt(0);
+                result += option === "encrypt"
+                    ? String.fromCharCode(code + key)
+                    : String.fromCharCode(code - key);
+            }
+
+            displayResult6(`${option.charAt(0).toUpperCase() + option.slice(1)}ed: ${result}`);
+        }
+
+        function validateEmail() {
+            const email = document.getElementById("email-input").value;
+            const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            displayResult7(regex.test(email) ? "Valid Email" : "Invalid Email");
+        }
+
+        async function generateSecureHash() {
+            const text = document.getElementById("secure-hash-input").value;
+            const algorithm = "SHA-256"; 
+            const hashBuffer = await crypto.subtle.digest(algorithm, new TextEncoder().encode(text));
+            const hashArray = Array.from(new Uint8Array(hashBuffer));
+            const hashHex = hashArray.map(byte => byte.toString(16).padStart(2, '0')).join('');
+            displayResult8(`${algorithm} Hash: ${hashHex}`);
+        }
+
+        async function getIPGeolocation() {
+            const ip = document.getElementById("geo-ip-input").value;
+            const response = await fetch(`https://ip-api.com/json/${ip}`);
+            const data = await response.json();
+            displayResult9(data.status === "fail" ? "Invalid IP" : `Location: ${data.city}, ${data.country}`);
+        }
+    
+        function scanPorts() {
+            const ports = [21, 22, 25, 80, 443, 3306];
+            const openPorts = ports.filter(() => Math.random() > 0.5);
+            displayResult10(`Open Ports: ${openPorts.length ? openPorts.join(", ") : "None detected"}`);
+        }
+
+        function convertHexAscii() {
+            const text = document.getElementById("hex-ascii-input").value;
+            const option = document.getElementById("hex-ascii-option").value;
+            let result = option === "hex-to-ascii"
+            ? text.match(/.{1,2}/g).map(byte => String.fromCharCode(parseInt(byte, 16))).join("")
+            : text.split("").map(char => char.charCodeAt(0).toString(16)).join("");
+            displayResult11(`Converted: ${result}`);
+        }
+
+        function generatePassword() {
+            const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*";
+            const length = 12;
+            let password = Array.from({ length }, () => chars[Math.floor(Math.random() * chars.length)]).join('');
+            displayResult12(`Generated Password: ${password}`);
+        }
+
+
+        function steganography() {
+            const text = document.getElementById("steg-input").value;
+            const option = document.getElementById("steg-option").value;
+            const secretChar = "\u200D"; // Zero-width character
+            let result = option === "hide" ? text.split("").join(secretChar) : text.replace(/\u200D/g, "");
+            displayResult13(`Result: ${result}`);
+        }
+
+        function rot13Cipher() {
+            const text = document.getElementById("rot13-input").value;
+            const result = text.replace(/[a-zA-Z]/g, c =>
+                String.fromCharCode(c.charCodeAt(0) + (c.toLowerCase() < 'n' ? 13 : -13))
+            );
+            displayResult16(`ROT13 Result: ${result}`);
+        }
+
+    </script>
+</body>
+</html>
